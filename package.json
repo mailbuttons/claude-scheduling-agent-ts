@@ -1,0 +1,28 @@
+{
+  "name": "claude-scheduling-agent-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference integration: an AI scheduling assistant that only talks to your boss and your calendar bot. Powered by mailbuttons + Claude Agent SDK.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc --noEmit && eslint . --ext .ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
