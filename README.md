@@ -6,8 +6,6 @@
 
 ![Demo](./demo.gif)
 
-> **Note:** this repo currently ships a small vendored `src/mailbuttons.ts` helper (HTTP fetches + HMAC webhook verification). It will be replaced with `import { Mailbuttons } from "@mailbuttons/sdk"` once the SDK is published to npm.
-
 ## Run it yourself (2 minutes)
 
 ```bash

@@ -1,6 +1,6 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
+import type { Message } from "@mailbuttons/sdk";
 import type { Capability } from "./policy.js";
-import type { VerifiedMessage } from "./mailbuttons.js";
 import { buildMcpServer, type ToolsLike } from "./tool_handlers.js";
 
 const SYSTEM_PROMPT = `You are a scheduling assistant that acts on behalf of the mailbox owner.
@@ -16,9 +16,13 @@ export interface AgentResult {
   toolsUsed: string[];
 }
 
-export async function runAgent(msg: VerifiedMessage, tools: ToolsLike): Promise<AgentResult> {
-  const server = buildMcpServer(tools, msg.capabilities);
-  const allowed = msg.capabilities.map((c) => `mcp__sched__${c}`);
+export async function runAgent(msg: Message, tools: ToolsLike): Promise<AgentResult> {
+  // The SDK types capabilities as `string[]` so any backend-defined capability
+  // can flow through. The platform's policy evaluator has already filtered to
+  // the four scheduling-specific values we know about, so narrowing here is safe.
+  const caps = msg.capabilities as Capability[];
+  const server = buildMcpServer(tools, caps);
+  const allowed = caps.map((c) => `mcp__sched__${c}`);
   const used: string[] = [];
   let result: string | undefined;
 
@@ -29,6 +33,6 @@ export async function runAgent(msg: VerifiedMessage, tools: ToolsLike): Promise<
       for (const b of m.message.content) if (b.type === "tool_use") used.push(b.name);
     if (m.type === "result" && m.subtype === "success") result = m.result;
   }
-  const wantsReply = msg.capabilities.some((c) => REPLY_CAPS.has(c));
+  const wantsReply = caps.some((c) => REPLY_CAPS.has(c));
   return { replyText: wantsReply ? result : undefined, toolsUsed: used };
 }

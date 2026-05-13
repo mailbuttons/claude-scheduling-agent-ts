@@ -36,7 +36,7 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => {
 import * as sdk from "@anthropic-ai/claude-agent-sdk";
 import { runAgent } from "../src/agent.js";
 import { policy } from "../src/policy.js";
-import type { VerifiedMessage } from "../src/mailbuttons.js";
+import type { Message } from "@mailbuttons/sdk";
 import type { Tools } from "../src/tools.js";
 
 const scripts = (sdk as unknown as { __scripts: Array<Array<unknown>> }).__scripts;
@@ -68,7 +68,7 @@ const baseMsg = {
   bodyText: "Book me 30 minutes with Jane Thursday afternoon.",
   receivedAt: new Date().toISOString(),
   verification: { dkim: "pass", spf: "pass", dmarc: "pass", fromAlignment: true },
-} satisfies Omit<VerifiedMessage, "capabilities">;
+} satisfies Omit<Message, "capabilities">;
 
 describe("scenarios A–E", () => {
   it("A — boss books a meeting, agent replies with proposed slot", async () => {
